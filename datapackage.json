@@ -1,0 +1,183 @@
+{
+  "name": "us-strategic-petroleum-reserve",
+  "title": "US Strategic Petroleum Reserve: Crude Oil Stocks since 1977",
+  "description": "The US Strategic Petroleum Reserve held 263 million barrels of crude oil on 11 December 2026, its lowest level since 1982 and just over a third of its 2010 peak of 727 million. It has fallen by 152 million barrels since March 2026. Crude oil stocks in the federal emergency reserve, weekly since 1982 alongside commercial stocks, and monthly since the first oil went in in 1977, from the US Energy Information Administration. Updated weekly.",
+  "keywords": [
+    "oil",
+    "crude oil",
+    "strategic petroleum reserve",
+    "SPR",
+    "energy security",
+    "EIA",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php",
+      "title": "Public domain (work of the US federal government); EIA asks for an acknowledgment"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration, Weekly U.S. Ending Stocks of Crude Oil in SPR (WCSSTUS1)",
+      "path": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W"
+    },
+    {
+      "title": "US Energy Information Administration, Weekly U.S. Ending Stocks excluding SPR of Crude Oil (WCESTUS1)",
+      "path": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCESTUS1&f=W"
+    },
+    {
+      "title": "US Energy Information Administration, U.S. Ending Stocks of Crude Oil in SPR, monthly (MCSSTUS1)",
+      "path": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCSSTUS1&f=M"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 21,
+    "gate": {
+      "resources": {
+        "spr-weekly": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "spr-monthly": {
+          "key": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "spr-weekly",
+      "path": "data/spr-weekly.csv",
+      "title": "US crude oil stocks in the Strategic Petroleum Reserve and commercial stocks, thousand barrels, weekly since August 1982",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Last day of the reporting week (a Friday)."
+          },
+          {
+            "name": "spr_stocks",
+            "type": "integer",
+            "description": "Crude oil held in the Strategic Petroleum Reserve at the end of the week. Thousand barrels."
+          },
+          {
+            "name": "commercial_stocks",
+            "type": "integer",
+            "description": "US crude oil stocks excluding the Strategic Petroleum Reserve (refineries, tank farms, pipelines and leases) at the end of the week. Thousand barrels."
+          },
+          {
+            "name": "total_stocks",
+            "type": "integer",
+            "description": "Strategic Petroleum Reserve plus commercial crude oil stocks. Thousand barrels."
+          }
+        ]
+      }
+    },
+    {
+      "name": "spr-monthly",
+      "path": "data/spr-monthly.csv",
+      "title": "US crude oil stocks in the Strategic Petroleum Reserve, thousand barrels, end of each month since October 1977",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "spr_stocks",
+            "type": "integer",
+            "description": "Crude oil held in the Strategic Petroleum Reserve at the end of the month. Thousand barrels."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "spr-stocks",
+      "title": "The US emergency oil reserve is at its lowest since 1982",
+      "description": "Crude oil in the US Strategic Petroleum Reserve, million barrels, end of each week since August 1982 (EIA).",
+      "resources": [
+        "spr-weekly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.spr_stocks)/1000",
+            "as": "mb"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "mb",
+            "type": "quantitative",
+            "axis": {
+              "title": "Million barrels"
+            },
+            "scale": {
+              "domain": [
+                0,
+                800
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "d",
+              "type": "temporal",
+              "format": "%d %b %Y",
+              "title": "Week ending"
+            },
+            {
+              "field": "mb",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Million barrels"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
