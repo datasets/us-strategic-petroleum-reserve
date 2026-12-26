@@ -1,4 +1,4 @@
-The US Strategic Petroleum Reserve, the federal government's emergency stock of crude oil in salt caverns on the Gulf Coast, fell to about 260 million barrels in December 2026. That is its lowest level since 1982 and just over a third of its peak of 727 million barrels at the start of 2010. This dataset gives the reserve's stocks every week since 1982, alongside commercial crude oil stocks, and every month since the first oil went in in October 1977, from the US Energy Information Administration.
+The US Strategic Petroleum Reserve, the federal government's emergency stock of crude oil in salt caverns on the Gulf Coast, fell to about 260 million barrels in December 2026. That is its lowest level since 1982 and just over a third of its peak of 727 million barrels at the start of 2010. This dataset gives the reserve's stocks every week since 1982, alongside commercial crude oil stocks, and every month since October 1977, three months after the first oil arrived, from the US Energy Information Administration.
 
 ## What stands out
 
